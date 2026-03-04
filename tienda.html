@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechStyle - Productos Antiexplosión</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Estilos personalizados -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- Estilos adicionales para la página de productos -->
+    <style>
+        /* Estilos específicos para la página de productos antiexplosión */
+        .products-page {
+            padding: 40px 0;
+            background-color: #f8f9fa;
+        }
+
+        .products-container {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 30px;
+        }
+
+        /* Sidebar de filtros */
+        .filters-sidebar {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+            height: fit-content;
+        }
+
+        .filters-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e7e7e7;
+        }
+
+        .filters-header h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .clear-filters {
+            color: #2ecc71;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .filter-section {
+            margin-bottom: 25px;
+        }
+
+        .filter-title {
+            font-weight: 600;
+            font-size: 16px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .filter-title i {
+            font-size: 12px;
+            color: #999;
+            transition: transform 0.3s ease;
+        }
+
+        .filter-title.active i {
+            transform: rotate(180deg);
+        }
+
+        .filter-options {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 10px 0;
+        }
+
+        .filter-option {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .filter-option label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .filter-option input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+            accent-color: #2ecc71;
+        }
+
+        .filter-count {
+            color: #999;
+            font-size: 13px;
+        }
+
+        .filter-badge {
+            background: #f1f2fe;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            color: #1a2b4c;
+        }
+
+        .no-results {
+            color: #999;
+            font-style: italic;
+            padding: 10px 0;
+        }
+
+        /* Áreas de uso */
+        .usage-areas {
+            margin-top: 15px;
+        }
+
+        .usage-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px dashed #e7e7e7;
+        }
+
+        .usage-item:last-child {
+            border-bottom: none;
+        }
+
+        .usage-name {
+            font-size: 14px;
+            color: #555;
+        }
+
+        .usage-count {
+            color: #2ecc71;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        /* Main content */
+        .products-main {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            color: #777;
+        }
+
+        .breadcrumb a {
+            color: #1a2b4c;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            color: #2ecc71;
+        }
+
+        .breadcrumb i {
+            font-size: 12px;
+            color: #999;
+        }
+
+        /* Header de resultados */
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e7e7e7;
+        }
+
+        .results-count {
+            font-size: 14px;
+            color: #777;
+        }
+
+        .results-count strong {
+            color: #1a2b4c;
+            font-size: 16px;
+        }
+
+        .sort-selector {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sort-selector label {
+            font-size: 14px;
+            color: #777;
+        }
+
+        .sort-selector select {
+            padding: 8px 30px 8px 12px;
+            border: 1px solid #e7e7e7;
+            border-radius: 6px;
+            font-size: 14px;
+            color: #1a2b4c;
+            background: white;
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 8px center;
+        }
+
+        /* Grid de productos */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .product-card {
+            background: white;
+            border: 1px solid #e7e7e7;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-color: #2ecc71;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #ff5b5b;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .product-image {
+            height: 200px;
+            background: #f5f7fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        .product-image img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 20px;
+            border-top: 1px solid #e7e7e7;
+        }
+
+        .product-sku {
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .product-clave {
+            background: #f1f2fe;
+            padding: 2px 8px;
+            border-radius: 4px;
+            color: #1a2b4c;
+            font-weight: 500;
+        }
+
+        .product-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            line-height: 1.4;
+            color: #1a2b4c;
+            min-height: 70px;
+        }
+
+        .product-description {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.5;
+            min-height: 60px;
+        }
+
+        .product-status {
+            display: inline-block;
+            background: #fff3e0;
+            color: #e67e22;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            flex: 1;
+            background: #2ecc71;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: #27ae60;
+        }
+
+        .btn-secondary {
+            width: 40px;
+            height: 40px;
+            background: #f1f2fe;
+            color: #1a2b4c;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-secondary:hover {
+            background: #1a2b4c;
+            color: white;
+        }
+
+        /* Paginación */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-top: 30px;
+        }
+
+        .page-item {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #e7e7e7;
+            border-radius: 6px;
+            color: #555;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .page-item:hover,
+        .page-item.active {
+            background: #2ecc71;
+            color: white;
+            border-color: #2ecc71;
+        }
+
+        .page-item.disabled {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        /* Mobile responsive */
+        @media (max-width: 992px) {
+            .products-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .filters-sidebar {
+                display: none;
+            }
+            
+            .filters-sidebar.active {
+                display: block;
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                z-index: 1000;
+                overflow-y: auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .results-header {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header (mismo que el original) -->
+    <header class="header">
+        <div class="header-top">
+            <div class="container">
+                <div class="header-top-content">
+                    <div class="hot-badge">Hot</div>
+                    <span class="free-shipping">FREE Express Shipping On Orders $99+</span>
+                    <div class="header-top-right">
+                        <div class="currency-selector">
+                            <span>USD <i class="fas fa-chevron-down"></i></span>
+                        </div>
+                        <div class="language-selector">
+                            <span><i class="flag-icon flag-us"></i> Eng <i class="fas fa-chevron-down"></i></span>
+                        </div>
+                        <div class="need-help">
+                            <i class="fas fa-question-circle"></i>
+                            <span>Need Help?</span>
+                        </div>
+                        <div class="contact-phone">
+                            <i class="fas fa-phone-alt"></i>
+                            <span>123 4567 890</span>
+                        </div>
+                        <button class="btn-call">Call Us</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="header-main">
+            <div class="container">
+                <div class="header-main-content">
+                    <div class="logo">
+                        <h1>TechStyle</h1>
+                    </div>
+                    
+                    <div class="search-bar">
+                        <div class="search-container">
+                            <input type="text" placeholder="Search for products..." class="search-input">
+                            <button class="search-btn"><i class="fas fa-search"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="header-icons">
+                        <div class="icon-item">
+                            <i class="far fa-heart"></i>
+                            <span>Wishlist</span>
+                        </div>
+                        <div class="icon-item">
+                            <i class="fas fa-box"></i>
+                            <span>Track Order</span>
+                        </div>
+                        <div class="icon-item">
+                            <i class="far fa-user"></i>
+                            <span>My Account</span>
+                        </div>
+                        <div class="icon-item cart-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count">0</span>
+                            <span>Cart</span>
+                        </div>
+                    </div>
+
+                    <button class="mobile-menu-btn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Products Page -->
+    <section class="products-page">
+        <div class="container">
+            <!-- Breadcrumb -->
+            <div class="breadcrumb">
+                <a href="/">Inicio</a>
+                <i class="fas fa-chevron-right"></i>
+                <a href="/categorias">Categorías</a>
+                <i class="fas fa-chevron-right"></i>
+                <a href="/videovigilancia">Videovigilancia</a>
+                <i class="fas fa-chevron-right"></i>
+                <span>Antiexplosión</span>
+            </div>
+
+            <div class="products-container">
+                <!-- Sidebar de filtros -->
+                <aside class="filters-sidebar">
+                    <div class="filters-header">
+                        <h3>Filtros</h3>
+                        <a href="#" class="clear-filters">Limpiar todo</a>
+                    </div>
+
+                    <!-- Marcas -->
+                    <div class="filter-section">
+                        <div class="filter-title active">
+                            Marcas
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="filter-content">
+                            <ul class="filter-options">
+                                <li class="filter-option">
+                                    <label>
+                                        <input type="checkbox" checked> DAHUA
+                                    </label>
+                                    <span class="filter-count">(5)</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Filtros (vacío) -->
+                    <div class="filter-section">
+                        <div class="filter-title active">
+                            Filtros
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="filter-content">
+                            <div class="no-results">Sin resultados</div>
+                        </div>
+                    </div>
+
+                    <!-- Áreas de uso -->
+                    <div class="filter-section">
+                        <div class="filter-title active">
+                            Áreas de uso
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="filter-content">
+                            <div class="filter-badge" style="margin-bottom: 15px;">Sub categorías</div>
+                            <div class="usage-areas">
+                                <div class="usage-item">
+                                    <span class="usage-name">Antiexplosión</span>
+                                    <span class="usage-count">(5)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Main content -->
+                <main class="products-main">
+                    <!-- Results header -->
+                    <div class="results-header">
+                        <div class="results-count">
+                            Mostrando <strong>5</strong> de <strong>5</strong> resultados
+                        </div>
+                        <div class="sort-selector">
+                            <label for="sort">Ordenar por:</label>
+                            <select id="sort">
+                                <option value="default">Seleccionar</option>
+                                <option value="price-asc">Precio: menor a mayor</option>
+                                <option value="price-desc">Precio: mayor a menor</option>
+                                <option value="name-asc">Nombre: A-Z</option>
+                                <option value="name-desc">Nombre: Z-A</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Products grid -->
+                    <div class="products-grid" id="explosionProducts">
+                        <!-- Producto 1 -->
+                        <div class="product-card">
+                            <div class="product-badge">Nuevo</div>
+                            <a href="ficha.html">
+                                <div class="product-image">
+                                    <img src="https://images.pexels.com/photos/1630972/pexels-photo-1630972.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop" alt="DAHUA ZAEX02">
+                                </div>
+                            </a>
+                            <div class="product-info">
+                                <div class="product-sku">
+                                    <span class="product-clave">CLAVE: DHT050004</span>
+                                    <span>SKU: ZAEX02</span>
+                                </div>
+                                <h3 class="product-title">DAHUA ZAEX02 - Conector (ATEX/IECEx) Compatible con camara a prueba de explosion serie EPC & ECA</h3>
+                                <div class="product-status">
+                                    <i class="fas fa-clock" style="margin-right: 5px;"></i> VENTA SOBRE PEDIDO
+                                </div>
+                                <div class="product-actions">
+                                    <button class="btn-primary" onclick="addToCart({
+                                        id: 'ZAEX02',
+                                        name: 'DAHUA ZAEX02',
+                                        price: 0,
+                                        type: 'special-order'
+                                    })">
+                                        <i class="fas fa-shopping-cart" style="margin-right: 8px;"></i> Consultar
+                                    </button>
+                                    <button class="btn-secondary" onclick="addToWishlist('ZAEX02')">
+                                        <i class="far fa-heart"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    
+                        <!-- Producto 2 -->
+                        <div class="product-card">
+                            <a href="ficha.html">
+                                <div class="product-image">
+                                    <img src="https://images.pexels.com/photos/1630973/pexels-photo-1630973.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop" alt="DAHUA DH-ECA2A1400-HN">
+                                </div>
+                            </a>
+                            <div class="product-info">
+                                <div class="product-sku">
+                                    <span class="product-clave">CLAVE: DHT0120006</span>
+                                    <span>SKU: DH-ECA2A1400-HN</span>
+                                </div>
+                                <h3 class="product-title">DAHUA DH-ECA2A1400-HN</h3>
+                                <p class="product-description">Cámara Bullet Antiexplosiva 4MP/ Lente 4mm/ Starlight/ SMD/ IR 30 metros/ Smart H.265+/ Min. Iluminación 0.005 lux/ De...</p>
+                                <div class="product-status">
+                                    <i class="fas fa-clock" style="margin-right: 5px;"></i> VENTA SOBRE PEDIDO
+                                </div>
+                                <div class="product-actions">
+                                    <button class="btn-primary" onclick="addToCart({
+                                        id: 'DH-ECA2A1400-HN',
+                                        name: 'DAHUA DH-ECA2A1400-HN',
+                                        price: 0,
+                                        type: 'special-order'
+                                    })">
+                                        <i class="fas fa-shopping-cart" style="margin-right: 8px;"></i> Consultar
+                                    </button>
+                                    <button class="btn-secondary" onclick="addToWishlist('DH-ECA2A1400-HN')">
+                                        <i class="far fa-heart"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    
+                        <!-- Producto 3 -->
+                        <div class="product-card">
+                            <a href="ficha.html">
+                                <div class="product-image">
+                                    <img src="https://images.pexels.com/photos/1630976/pexels-photo-1630976.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop" alt="DAHUA DH-ECA3A1404HNHRXB">
+                                </div>
+                            </a>
+                            <div class="product-info">
+                                <div class="product-sku">
+                                    <span class="product-clave">CLAVE: DHT0120001</span>
+                                    <span>SKU: DH-ECA3A1404HN-HN...</span>
+                                </div>
+                                <h3 class="product-title">DAHUA DH-ECA3A1404HNHRXB</h3>
+                                <p class="product-description">Camara IP Antiexplosion de 4 Megapixels/ 4x de Zoom Optico/ H.265+/ IR de 40 Metros/ Inteligencia Artificial...</p>
+                                <div class="product-status">
+                                    <i class="fas fa-clock" style="margin-right: 5px;"></i> VENTA SOBRE PEDIDO
+                                </div>
+                                <div class="product-actions">
+                                    <button class="btn-primary" onclick="addToCart({
+                                        id: 'DH-ECA3A1404HNHRXB',
+                                        name: 'DAHUA DH-ECA3A1404HNHRXB',
+                                        price: 0,
+                                        type: 'special-order'
+                                    })">
+                                        <i class="fas fa-shopping-cart" style="margin-right: 8px;"></i> Consultar
+                                    </button>
+                                    <button class="btn-secondary" onclick="addToWishlist('DH-ECA3A1404HNHRXB')">
+                                        <i class="far fa-heart"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    
+                        <!-- Producto 4 -->
+                        <div class="product-card">
+                            <a href="ficha.html">
+                                <div class="product-image">
+                                    <img src="https://images.pexels.com/photos/1630977/pexels-photo-1630977.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop" alt="DAHUA IPC-HDEW8841R-Z">
+                                </div>
+                            </a>
+                            <div class="product-info">
+                                <div class="product-sku">
+                                    <span class="product-clave">CLAVE: DHT0120005</span>
+                                    <span>SKU: DH-IPC-HDEW8841R...</span>
+                                </div>
+                                <h3 class="product-title">DAHUA IPC-HDEW8841R-Z</h3>
+                                <p class="product-description">Cámara IP WizMind domo Antiexplosiva de 8MP/ IR 40 m/ SMART H.264+/H.265+, AI/ Detección de rostros/ Conte...</p>
+                                <div class="product-status">
+                                    <i class="fas fa-clock" style="margin-right: 5px;"></i> VENTA SOBRE PEDIDO
+                                </div>
+                                <div class="product-actions">
+                                    <button class="btn-primary" onclick="addToCart({
+                                        id: 'IPC-HDEW8841R-Z',
+                                        name: 'DAHUA IPC-HDEW8841R-Z',
+                                        price: 0,
+                                        type: 'special-order'
+                                    })">
+                                        <i class="fas fa-shopping-cart" style="margin-right: 8px;"></i> Consultar
+                                    </button>
+                                    <button class="btn-secondary" onclick="addToWishlist('IPC-HDEW8841R-Z')">
+                                        <i class="far fa-heart"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    
+                        <!-- Producto 5 -->
+                        <div class="product-card">
+                            <a href="ficha.html">
+                                <div class="product-image">
+                                    <img src="https://images.pexels.com/photos/1630978/pexels-photo-1630978.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop" alt="DAHUA IPC-HDEW8841R-Z">
+                                </div>
+                            </a>
+                            <div class="product-info">
+                                <div class="product-sku">
+                                    <span class="product-clave">CLAVE: DHT0120005</span>
+                                    <span>SKU: DH-IPC-HDEW8841R...</span>
+                                </div>
+                                <h3 class="product-title">DAHUA IPC-HDEW8841R-Z</h3>
+                                <p class="product-description">Cámara IP WizMind domo Antiexplosiva de 8MP/ IR 40 m/ SMART H.264+/H.265+, AI/ Detección de rostros/ Conte...</p>
+                                <div class="product-status">
+                                    <i class="fas fa-clock" style="margin-right: 5px;"></i> VENTA SOBRE PEDIDO
+                                </div>
+                                <div class="product-actions">
+                                    <button class="btn-primary" onclick="addToCart({
+                                        id: 'IPC-HDEW8841R-Z-2',
+                                        name: 'DAHUA IPC-HDEW8841R-Z',
+                                        price: 0,
+                                        type: 'special-order'
+                                    })">
+                                        <i class="fas fa-shopping-cart" style="margin-right: 8px;"></i> Consultar
+                                    </button>
+                                    <button class="btn-secondary" onclick="addToWishlist('IPC-HDEW8841R-Z-2')">
+                                        <i class="far fa-heart"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="pagination">
+                        <a href="#" class="page-item disabled">
+                            <i class="fas fa-chevron-left"></i>
+                        </a>
+                        <a href="#" class="page-item active">1</a>
+                        <a href="#" class="page-item">2</a>
+                        <a href="#" class="page-item">3</a>
+                        <a href="#" class="page-item">4</a>
+                        <a href="#" class="page-item">5</a>
+                        <a href="#" class="page-item">
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (mismo que el original) -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h2 class="footer-logo">TechStyle</h2>
+                    <p>Address: 1234 Street, Suite 500, New York, NY</p>
+                    <a href="#" class="directions-link">Get Directions</a>
+                    <div class="contact-info">
+                        <p>Email: <a href="/cdn-cgi/l/email-protection#6a13051f2a1a05181e051e020f070f44090507">info@techstyle.com</a></p>
+                        <p>Phone: <a href="tel:1234567890">123 456 7890</a></p>
+                    </div>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-x-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Company</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Shop</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">Help & FAQs</a></li>
+                        <li><a href="#">Login / Register</a></li>
+                        <li><a href="#">Track Your Order</a></li>
+                        <li><a href="#">Shipping & Returns</a></li>
+                        <li><a href="#">Accessibility</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col newsletter-col">
+                    <h3>Subscribe to Our Newsletter</h3>
+                    <form class="footer-newsletter">
+                        <input type="email" placeholder="Email Address...">
+                        <button type="submit">Subscribe</button>
+                    </form>
+                    <p>By subscribing, you agree to our <a href="#">Terms of Use</a> and <a href="#">Privacy Policy.</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>©2024 - All Rights Reserved</p>
+                <div class="payment-icons">
+                    <div class="payment-method">
+                        <p>We Accept:</p>
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" alt="PayPal" style="height: 30px; margin-right: 10px;">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/b/ba/Stripe_Logo%2C_revised_2016.svg" alt="Stripe" style="height: 30px;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Funciones para el carrito y wishlist
+        function addToCart(product) {
+            console.log('Añadiendo al carrito:', product);
+            let cart = JSON.parse(localStorage.getItem('techstyle_cart')) || [];
+            
+            // Productos sobre pedido van a consulta
+            if (product.type === 'special-order') {
+                alert('Este producto está disponible bajo pedido. Un asesor se contactará con usted.');
+                return;
+            }
+            
+            cart.push(product);
+            localStorage.setItem('techstyle_cart', JSON.stringify(cart));
+            updateCartCount();
+        }
+
+        function addToWishlist(productId) {
+            console.log('Añadiendo a wishlist:', productId);
+            let wishlist = JSON.parse(localStorage.getItem('techstyle_wishlist')) || [];
+            if (!wishlist.includes(productId)) {
+                wishlist.push(productId);
+                localStorage.setItem('techstyle_wishlist', JSON.stringify(wishlist));
+                alert('Producto añadido a la lista de deseos');
+            }
+        }
+
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('techstyle_cart')) || [];
+            const count = cart.length;
+            document.querySelectorAll('.cart-count').forEach(el => {
+                el.textContent = count;
+            });
+        }
+
+        // Inicializar contador del carrito
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartCount();
+            
+            // Toggle para filtros en móvil
+            const filterTitles = document.querySelectorAll('.filter-title');
+            filterTitles.forEach(title => {
+                title.addEventListener('click', function() {
+                    this.classList.toggle('active');
+                    const content = this.nextElementSibling;
+                    if (content) {
+                        content.style.display = content.style.display === 'none' ? 'block' : 'none';
+                    }
+                });
+            });
+        });
+    </script>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
